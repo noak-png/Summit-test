@@ -2605,7 +2605,7 @@ tr.collapsing { overflow:hidden; height:0 !important; padding-top:0 !important; 
         } else {
             let contentHTML = `<p id="genericModalText" style="line-height: 1.5; margin: 16px 0; white-space: pre-wrap;">${text}</p>`;
             if (input) {
-                contentHTML += `<input id="modal-input" type="${input.type || 'text'}" placeholder="${input.placeholder || ''}" min="${input.min || ''}" step="${input.step || ''}" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px;">`;
+                contentHTML += `<input id="modal-input" type="${input.type || 'text'}" placeholder="${input.placeholder || ''}" value="${input.value || ''}" min="${input.min || ''}" step="${input.step || ''}" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px;">`;
             }
             genericModalContent.innerHTML = contentHTML;
         }
@@ -4712,7 +4712,7 @@ tr.collapsing { overflow:hidden; height:0 !important; padding-top:0 !important; 
         const result = await showModal({
             title: `Edit Goal Payment`,
             text: `${bill.name}\nCurrent Amount: ${formatCurrency(bill.amount)}`,
-            input: bill.amount.toFixed(2),
+            input: { type: 'number', value: bill.amount.toFixed(2), step: '0.01', min: '0.01' },
             buttons: [
                 { text: 'Save & Lock', value: 'lock', class: 'save-btn' },
                 { text: 'Save', value: 'save', class: 'save-btn' },
